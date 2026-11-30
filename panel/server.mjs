@@ -15,7 +15,7 @@ import { promisify } from "node:util";
 import { homedir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { upgradeV2, validate } from "../scripts/validate-workflow.mjs";
+import { BLOCKED_PROVIDERS, upgradeV2, validate } from "../scripts/validate-workflow.mjs";
 
 const PANEL_DIR = path.dirname(fileURLToPath(import.meta.url));
 const REPO_DIR = path.dirname(PANEL_DIR);
@@ -74,6 +74,7 @@ async function readT3Providers() {
     let d;
     try { d = JSON.parse(await readFile(path.join(T3_CACHE_DIR, f), "utf8")); } catch { continue; }
     if (!d || typeof d.instanceId !== "string" || !Array.isArray(d.models)) continue;
+    if ([d.instanceId, d.driver].some((v) => BLOCKED_PROVIDERS.includes(String(v).toLowerCase()))) continue;
     providers.push({
       id: d.instanceId, driver: String(d.driver || d.instanceId), name: String(d.displayName || d.instanceId),
       enabled: d.enabled === true, installed: d.installed === true, status: String(d.status || "unknown"),

@@ -43,7 +43,7 @@
 
 ## 快速开始
 
-需要 T3 Code 与本机可用的 provider（例如 Pi、Codex、Antigravity），以及 Bash + Node.js 18+。
+需要 T3 Code 与本机可用的 provider（例如 Pi、Codex、Claude），以及 Bash + Node.js 18+。
 
 ```bash
 # 1. 取仓库（放哪都行，面板和启动器需要仓库留在磁盘上）
