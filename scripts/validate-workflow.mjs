@@ -7,6 +7,8 @@
 
 const DELEGATE_ROLES = ["implementation", "research", "review", "design", "test", "general"];
 const KEY = /^[a-z0-9][a-z0-9-]*$/;
+// Antigravity personal plans forbid another AI delegating to it, so Chief never targets it.
+export const BLOCKED_PROVIDERS = ["antigravity"];
 
 const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 const isInt = (v, min, max = Infinity) => Number.isInteger(v) && v >= min && v <= max;
@@ -21,6 +23,7 @@ function setIssues(scenesLike, rules, at, add) {
     if (!isObject(t)) return add(path, "必须是对象");
     only(t, ["provider", "model", "options"], path);
     if (typeof t.provider !== "string" || t.provider === "") add([...path, "provider"], "请填写 provider");
+    else if (BLOCKED_PROVIDERS.includes(t.provider.toLowerCase())) add([...path, "provider"], "Antigravity 不能用于 Chief：个人订阅禁止由其他 AI 派单调用");
     if (typeof t.model !== "string" || t.model === "") add([...path, "model"], "请填写模型");
     if (!isObject(t.options)) add([...path, "options"], "模型参数必须是对象");
     else if ("role" in t.options) add([...path, "options", "role"], "role 应放在派单顶层，不能写在模型参数里");
