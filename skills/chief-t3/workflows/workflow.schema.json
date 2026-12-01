@@ -142,7 +142,6 @@
         "provider": {
           "type": "string",
           "minLength": 1,
-          "not": { "enum": ["antigravity"] },
           "description": "providerInstanceId 的约定目标，派单时以 orchestrator_capabilities 实际返回为准"
         },
         "model": {
